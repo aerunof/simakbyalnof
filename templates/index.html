@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SIMAK Mahasiswa</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f8fafc;
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    width:260px;
+    height:100vh;
+    background:#111827;
+    color:white;
+    padding:25px;
+}
+
+.logo-circle{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#0F766E;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    font-size:32px;
+}
+
+.sidebar h3{
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.sidebar p{
+    color:#94a3b8;
+    font-size:13px;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:12px;
+    margin-bottom:8px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#0F766E;
+    color:white;
+}
+
+/* CONTENT */
+
+.content{
+    margin-left:280px;
+    padding:30px;
+}
+
+.header{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    border-left:5px solid #0F766E;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+    margin-bottom:25px;
+}
+
+.header h2{
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.header p{
+    color:#64748b;
+    margin:0;
+}
+
+.stat-card{
+    border:none;
+    border-top:4px solid #0F766E;
+    border-radius:15px;
+    box-shadow:0 2px 12px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.table-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 12px rgba(0,0,0,.08);
+}
+
+.table-hover tbody tr:hover{
+    background:#ECFDF5;
+}
+
+.btn{
+    border-radius:10px;
+}
+
+.footer{
+    text-align:center;
+    color:#64748b;
+    margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="text-center mb-4">
+
+        <div class="logo-circle">
+            🎓
+        </div>
+
+        <h3 class="mt-3">
+            SIMAK
+        </h3>
+
+        <p>
+            Universitas Pamulang
+        </p>
+
+    </div>
+
+    <a href="/">🏠 Dashboard</a>
+
+    <a href="/tambah">➕ Tambah Mahasiswa</a>
+
+    <a href="/cari">🔍 Cari Mahasiswa</a>
+
+    <a href="/import_csv">📂 Import CSV</a>
+
+    <a href="/export_csv">📄 Export CSV</a>
+
+    <a href="/export_json">📑 Export JSON</a>
+
+    <a href="/sort">🔄 Bubble Sort</a>
+
+</div>
+
+<div class="content">
+
+<div class="header">
+
+    <h2>
+        🎓 SIMAK Mahasiswa
+    </h2>
+
+    <p>
+        Sistem Informasi Manajemen Akademik Mahasiswa
+    </p>
+
+    <p class="mt-2 mb-0">
+        Universitas Pamulang • Teknik Informatika
+    </p>
+
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<div class="alert alert-{{ category }}">
+    {{ message }}
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="row mb-4">
+
+<div class="col-md-4">
+
+<div class="card stat-card">
+
+<div class="card-body">
+
+<h6 class="text-secondary">
+👨‍🎓 Total Mahasiswa
+</h6>
+
+<small class="text-muted">
+Mahasiswa Terdaftar
+</small>
+
+<h2 class="mt-2">
+{{ mahasiswa|length }}
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card stat-card">
+
+<div class="card-body">
+
+<h6 class="text-secondary">
+🔍 Linear Search
+</h6>
+
+<small class="text-muted">
+Algoritma Pencarian
+</small>
+
+<h2 class="mt-2">
+O(n)
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card stat-card">
+
+<div class="card-body">
+
+<h6 class="text-secondary">
+🔄 Bubble Sort
+</h6>
+
+<small class="text-muted">
+Algoritma Pengurutan
+</small>
+
+<h2 class="mt-2">
+O(n²)
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="table-card">
+
+<h4 class="mb-3">
+📋 Data Mahasiswa
+</h4>
+
+{% if mahasiswa %}
+
+<table class="table table-hover align-middle">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>NIM</th>
+<th>Nama</th>
+<th>Jurusan</th>
+<th width="180">Aksi</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for mhs in mahasiswa %}
+
+<tr>
+
+<td>{{ mhs.id }}</td>
+<td>{{ mhs.nim }}</td>
+<td>{{ mhs.nama }}</td>
+<td>{{ mhs.jurusan }}</td>
+
+<td>
+
+<a href="/edit/{{ mhs.id }}"
+class="btn btn-warning btn-sm">
+✏ Edit
+</a>
+
+<a href="/hapus/{{ mhs.id }}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Yakin ingin menghapus data ini?')">
+🗑 Hapus
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% else %}
+
+<div class="alert alert-info">
+Belum ada data mahasiswa.
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="footer">
+
+<hr>
+
+<p>
+
+© 2026 SIMAK Mahasiswa
+
+<br>
+
+Universitas Pamulang • Teknik Informatika
+
+<br>
+
+Dikembangkan oleh <strong>Alnof Hermawan Yusuf</strong>
+
+<br>
+
+Flask • SQLite • OOP • Linear Search • Bubble Sort
+
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>
